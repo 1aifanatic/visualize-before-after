@@ -1,0 +1,8 @@
+# Local planning artifacts
+.wayfinder/
+CONTEXT.md
+
+# Local tool and operating-system files
+.codex/
+.DS_Store
+Thumbs.db

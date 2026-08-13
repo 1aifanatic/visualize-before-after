@@ -1,0 +1,4 @@
+interface:
+  display_name: "Visualize Before & After"
+  short_description: "Create evidence-led before-and-after comparisons"
+  default_prompt: "Use $visualize-before-after to show what changed between these two artifacts, including evidence, trade-offs, risks, and confidence."
