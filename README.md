@@ -1,205 +1,155 @@
 # Visualize Before & After
 
-Make change easy to see without inventing certainty.
+See what changed, why it matters, and what is still uncertain.
 
-`visualize-before-after` is a Codex skill that turns two states, versions, workflows, prompts, agents, or options into a clear comparison.
+This is a reusable instruction set for Codex, also called a skill. It compares two versions, a current process and a proposal, or two different options. It explains the result in clear language.
 
-It answers questions such as:
+**You do not need to know how to code.**
 
-- What actually changed?
-- What could this proposed agent change?
-- Which differences are supported by evidence?
-- What is only inferred or projected?
-- What improved, regressed, stayed unchanged, or remains uncertain?
-- What should we validate next?
+## Start here
 
-## Why this skill exists
+### 1. Install the skill
 
-AI can quickly create a new prompt, agent, workflow, or document. But showing its real value is harder.
+You need [Node.js](https://nodejs.org/) because it provides the installer used below. If you are unsure whether you have it, open **PowerShell** on Windows or **Terminal** on Mac or Linux and run:
 
-A normal text diff shows changed words. It does not explain the change in behavior, effort, risk, control, quality, or outcomes. It can also make a proposed future sound like a proven result.
-
-This skill creates a more honest and useful picture:
-
-```text
-Before State
-    ↓
-Intervention or decision
-    ↓
-After State
-
-For every meaningful change:
-evidence + confidence + trade-offs + validation
+```bash
+npx --version
 ```
 
-The new state is not assumed to be better. The comparison can show benefits, harms, mixed effects, unchanged areas, and unresolved questions.
+If you see a version number, you are ready. If you see an error, install the current **LTS** version of Node.js, reopen PowerShell or Terminal, and continue.
 
-## What it can compare
+Copy this command and press Enter:
 
-The skill supports three comparison frames.
+```bash
+npx --yes skills add 1aifanatic/visualize-before-after --skill visualize-before-after --global --agent codex --yes --copy
+```
 
-### 1. Temporal
+This copies only the skill's instruction files from this public GitHub page into Codex's shared skills folder on your computer. The word `global` means the skill will be available in every Codex project. It does not change your documents or projects.
 
-Compare an earlier version with a later version.
+### 2. Restart Codex
 
-Examples:
+Close Codex completely and open it again. Start a new conversation.
 
-- An old and revised `SKILL.md`
-- A workflow before and after a redesign
-- Outputs from two releases
+### 3. Try it
 
-### 2. Counterfactual
+Attach or paste the two things you want to compare. Then say:
 
-Compare the likely state without an intervention with the projected state with it.
+```text
+Use $visualize-before-after to compare these.
+Explain what changed in simple language.
+```
 
-Examples:
+That is all you need.
 
-- A manual process and a proposed agent-assisted process
-- Current triage and a proposed automation
-- A process with and without a new control
+## What can I compare?
 
-### 3. Alternative
+You can compare almost anything with a meaningful difference.
 
-Compare two options without pretending one came before the other.
-
-Examples:
-
+- An old document and a revised document
+- An old prompt and a new prompt
+- A manual process and a proposed AI agent
+- Two possible workflows
 - Prompt A and Prompt B
-- Two agent designs
-- Two workflow approaches
+- A product or process before and after a change
 
-## What the output contains
+## Ready-to-use examples
 
-A typical comparison includes:
+### Show what changed
 
-1. A one-sentence transformation summary
-2. The first state or Option A
-3. The intervention or decision goal
-4. The second state or Option B
-5. The most meaningful differences
-6. Trade-offs and important unchanged areas
-7. Assumptions and evidence gaps
-8. What to validate next
-
-Material claims are labeled with an evidence status:
-
-- **Observed** — directly supported by the supplied material
-- **Inferred** — derived from evidence plus a disclosed assumption
-- **Projected** — an expected future effect that is not yet verified
-- **Unresolved** — the available evidence cannot support a defensible conclusion
-
-Each material claim also receives **High**, **Medium**, or **Low** confidence with a short reason.
-
-## Example
-
-Ask:
+Attach the earlier and revised files, then paste:
 
 ```text
-Use $visualize-before-after to compare the old and revised support-triage prompts.
-Show what changed, what the supplied outputs demonstrate, the trade-offs,
-and which option fits our approval-control goal.
+Use $visualize-before-after to show what changed between these files.
+Explain the important differences, trade-offs, and anything that stayed the same.
 ```
 
-The skill will distinguish:
+### Explain a proposed AI agent
 
-- Changes visible in the prompt text
-- Behavior demonstrated by matched outputs
-- Expected effects that still need validation
-- Risks and approval boundaries
-- A recommendation only when a decision goal was supplied
-
-## How to use it
-
-You can invoke the skill explicitly:
+Attach the agent proposal, then paste:
 
 ```text
-Use $visualize-before-after to show what changed between these two artifacts.
+Use $visualize-before-after to show how this proposed agent could change our current process.
+Write it for a business manager. Clearly label assumptions, risks, and expected results.
 ```
 
-You can also ask naturally:
+You can still use this when you do not have a written description of the current process. The skill will infer only a safe, limited starting point and tell you what it assumed.
+
+### Choose between two options
+
+Attach or paste Option A, Option B, and what matters to you. Then paste:
 
 ```text
-Show me the before and after for this proposed automation.
+Use $visualize-before-after to compare Option A and Option B.
+Our goal is: <write your goal here>.
+Show the trade-offs and recommend the option that best fits this goal.
 ```
 
-```text
-What could this agent change in our current support process?
-```
+Example goal: `Keep human approval for payments above $10,000.`
 
-```text
-Compare these two prompts and explain their trade-offs.
-```
+## What will Codex show me?
 
-Give Codex the artifacts or point it to their files. Useful evidence can include:
+The comparison normally shows:
 
-- Earlier and revised source files
-- Matched inputs and outputs
-- Logs or records
-- Measurements with scope and timeframe
-- Process descriptions
-- A decision goal and intended audience
+1. The starting state or first option
+2. The new state or second option
+3. The important changes
+4. Benefits, problems, and trade-offs
+5. Important things that did not change
+6. Assumptions and risks
+7. What should be tested next
 
-The skill normally infers safe missing context and responds. It asks a question only when the missing answer could materially change the comparison.
+## How does it avoid misleading claims?
 
-## Install for Codex
+Important statements receive a simple evidence label:
 
-Clone this repository:
+- **Observed**: directly shown by the files or information you supplied
+- **Inferred**: a reasonable conclusion based on a clearly stated assumption
+- **Projected**: something expected in the future but not proven yet
+- **Unresolved**: the available information cannot support a clear answer
+
+The skill does not assume that the new option is better. It can show improvements, regressions, mixed results, unchanged areas, and uncertainty.
+
+It also avoids inventing time savings, cost savings, performance numbers, or causal claims.
+
+## A small example
+
+Imagine you provide a proposal for an AI support-triage agent but no current-process document.
+
+The skill may show:
+
+- **Current process:** People probably read and route incoming requests (**Inferred**)
+- **Proposed process:** The agent is designed to classify and route requests (design is **Observed**; future operation is **Projected**)
+- **Possible change:** Less routine sorting work (**Projected**)
+- **Risk:** Important cases could be routed incorrectly (**Projected**)
+- **Validate next:** Test routing accuracy and human-review controls
+
+It will not invent a claim such as "this saves 40%" unless real evidence supports it.
+
+## If the install command does not work
+
+### "npx is not recognized"
+
+Install the current **LTS** version of [Node.js](https://nodejs.org/), reopen PowerShell or Terminal, and run the install command again.
+
+### The skill does not appear in Codex
+
+Close Codex completely, reopen it, and start a new conversation.
+
+### Confirm that it installed
+
+Run:
 
 ```bash
-git clone https://github.com/1aifanatic/visualize-before-after.git
+npx --yes skills list --global --agent codex
 ```
 
-Copy the runtime skill folder into your Codex skills directory.
+Look for `visualize-before-after` in the list.
 
-macOS or Linux:
+## For reviewers and contributors
 
-```bash
-mkdir -p ~/.codex/skills
-cp -R visualize-before-after/visualize-before-after ~/.codex/skills/
-```
+The runtime skill is in [`visualize-before-after/`](visualize-before-after/). Its test cases are separate so the skill cannot learn the expected answers.
 
-Windows PowerShell:
+- [Evaluation rubric](evaluation/rubric.md)
+- [Final test review: 15 of 15 passed](evaluation/results/2026-08-13/forward-test-review.md)
 
-```powershell
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.codex\skills" | Out-Null
-Copy-Item -Recurse ".\visualize-before-after\visualize-before-after" "$env:USERPROFILE\.codex\skills\visualize-before-after"
-```
-
-Start a new Codex session, then invoke `$visualize-before-after` or make a natural comparison request.
-
-## Repository structure
-
-```text
-visualize-before-after/
-├── README.md
-├── visualize-before-after/
-│   ├── SKILL.md
-│   ├── agents/
-│   │   └── openai.yaml
-│   └── references/
-│       ├── evidence-discipline.md
-│       └── visual-grammar.md
-└── evaluation/
-    ├── fixtures/
-    ├── prompts/
-    ├── rubric.md
-    └── results/
-```
-
-The runtime package stays small. Evaluation fixtures and expected review behavior remain outside it so forward tests cannot learn the answers from the skill itself.
-
-## Validation
-
-The current version passed:
-
-- Official skill package validation
-- 10 of 10 invocation tests
-- 15 of 15 independent forward tests
-- Adversarial cases for conflicting evidence, unsupported causality, missing baselines, high-consequence autonomy, prompt injection, and absent decision goals
-- Accessibility checks for semantic reading order and narrow-screen-safe Markdown structure
-
-See the [evaluation rubric](evaluation/rubric.md) and [final forward-test review](evaluation/results/2026-08-13/forward-test-review.md) for the complete acceptance record.
-
-## Important boundary
-
-This skill explains and visualizes change. It does not implement the compared agent, workflow, prompt, or intervention. It also does not invent measurements or claim causality when the supplied evidence does not support it.
+The skill explains and visualizes change. It does not implement the agent, workflow, prompt, or process being compared.
